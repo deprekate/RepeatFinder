@@ -253,6 +253,12 @@ static PyObject* get_repeats (PyObject* self, PyObject* args, PyObject *kwargs)
 	{
 		return NULL;
 	}
+	if(strlen(dna) < REPEAT_LEN){
+		return repeat_list;
+	}
+	if(gap > (int)strlen(dna)){
+		gap = (int)strlen(dna);
+	}
 	//initialize
 	converter[(unsigned char)'A'] = 0;
 	converter[(unsigned char)'a'] = 0;
